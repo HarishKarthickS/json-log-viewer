@@ -13,19 +13,21 @@ from json_log_viewer.ui.table import dump_table
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="jlv",
-        description="Tail JSON logs in a compact journalctl-style table (gray/white/red/yellow PRI).",
+        usage="jlv [options] [file]",
+        description="Browse JSON line logs as a compact table.",
         add_help=True,
     )
     parser.add_argument(
         "path",
         nargs="?",
+        metavar="file",
         help="JSONL file (default: bundled samples/journal.jsonl)",
     )
     parser.add_argument(
         "-f",
         "--follow",
         action="store_true",
-        help="keep reading as the file grows (default in TUI)",
+        help="keep reading as the file grows (TUI default)",
     )
     parser.add_argument(
         "--no-follow",
@@ -35,25 +37,25 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-p",
         "--priority",
-        metavar="PRI",
-        help="show this priority and more severe (debug|info|notice|warning|err|crit|alert|emerg)",
+        metavar="LVL",
+        help="minimum severity (debug|info|notice|warning|err|crit|alert|emerg)",
     )
     parser.add_argument(
         "--field",
         metavar="NAME=VALUE",
-        help="keep rows whose field matches (unit=sshd, service=api, status=404)",
+        help="keep rows whose field matches",
     )
     parser.add_argument(
         "-g",
         "--grep",
         metavar="NEEDLE",
         default="",
-        help="case-insensitive substring on unit/message",
+        help="case-insensitive substring on logger and message",
     )
     parser.add_argument(
         "--dump",
         action="store_true",
-        help="print the compact table to stdout (no TUI)",
+        help="print the table to stdout (no TUI)",
     )
     parser.add_argument(
         "--write-sample",
