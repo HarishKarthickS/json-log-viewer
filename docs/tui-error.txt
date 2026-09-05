@@ -1,0 +1,4 @@
+ json-log-viewer  samples/missing-journal.jsonl  follow:off  unfiltered
+TIME              PRI          UNIT              MESSAGE                                                                 
+
+Failed to open journal: samples\missing-journal.jsonl: No such file or directory

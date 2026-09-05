@@ -1,0 +1,29 @@
+ json-log-viewer  samples\journal.jsonl  follow:on  unfiltered
+TIME              PRI          UNIT              MESSAGE                                                                 
+Sep 05 20:48:00   6  info      sshd              Accepted publickey for harish from 10.0.0.12                            
+Sep 05 20:48:01   7  debug     sshd              starting session 2048                                                   
+Sep 05 20:48:02   6  info      api.http          GET /health 200 11ms                                                    
+Sep 05 20:48:04   6  info      api.http          POST /v1/orders 201 84ms                                                
+Sep 05 20:48:05   5  notice    api.auth          session issued uid=42                                                   
+Sep 05 20:48:08   4  warning   api.auth          token near expiry uid=42                                                
+Sep 05 20:48:09   6  info      nginx             10.0.0.9 - GET /assets/app.css 200                                      
+Sep 05 20:48:11   3  err       api.db            connection refused host=pg-1                                            
+Sep 05 20:48:12   4  warning   api.db            retry 1/3 host=pg-1                                                     
+Sep 05 20:48:14   6  info      api.db            pool restored host=pg-1                                                 
+Sep 05 20:48:18   7  debug     worker            job dequeue id=881                                                      
+Sep 05 20:48:19   6  info      worker            job complete id=881 210ms                                               
+Sep 05 20:48:22   2  crit      kernel            Out of memory: Kill process 991 (node)                                  
+Sep 05 20:48:23   3  err       docker.service    Failed to start docker.service                                          
+Sep 05 20:48:25   4  warning   disk              ext4 warning: delayed allocation failure                                
+Sep 05 20:48:28   6  info      cron              CRON[1204]: (root) CMD (/usr/lib/sysstat/sa1)                           
+Sep 05 20:48:31   5  notice    api.http          rate-limit remaining=12 ip=10.0.0.9                                     
+Sep 05 20:48:33   3  err       api.http          GET /v1/orders/missing 404 4ms                                          
+Sep 05 20:48:36   6  info      api.http          GET /metrics 200 3ms                                                    
+Sep 05 20:48:40   7  debug     worker            heartbeat ok                                                            
+Sep 05 20:48:41   4  warning   sshd              Failed password for invalid user guest from 203.0.113.8                 
+Sep 05 20:48:42   6  info      sshd              Disconnected from 203.0.113.8 port 44112                                
+Sep 05 20:48:45   6  info      api.http          DELETE /v1/sessions 204 9ms                                             
+Sep 05 20:48:48   3  err       parser-demo       this line is valid JSON with an error level                             
+Sep 05 20:55:49   3  err       parser            line 25: invalid JSON (Expecting property name enclosed in double quot..
+Sep 05 20:55:49   3  err       parser            line 26: JSON root is not an object                                     
+-- 26 entries  q quit  / needle  p pri  f field  space follow --
