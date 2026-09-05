@@ -3,7 +3,7 @@ from __future__ import annotations
 from json_log_viewer.domain.filters import FilterSpec
 from json_log_viewer.domain.level import Priority
 from json_log_viewer.domain.record import LogRecord
-from json_log_viewer.ui.theme import PRIORITY_COLOR
+from json_log_viewer.ui.theme import FG, PRIORITY_COLOR, TEAL
 
 COL_TIME = 16
 COL_PRI = 11
@@ -52,8 +52,8 @@ def ansi_row(record: LogRecord, msg_width: int = COL_MSG) -> str:
     pri_part = clip(record.priority.column, COL_PRI)
     unit_part = clip(record.unit, COL_UNIT)
     msg_part = clip(record.message, msg_width)
-    gray = _hex_rgb("#8c8c8c")
-    white = _hex_rgb("#e6e6e6")
+    gray = _hex_rgb(TEAL)
+    white = _hex_rgb(FG)
     return (
         _fg(*gray)
         + time_part
