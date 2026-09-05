@@ -1,0 +1,3 @@
+ json-log-viewer  samples\journal.jsonl  follow:off  "ZZXNOMATCH"
+TIME              PRI          UNIT              MESSAGE                                                                 
+-- No entries --
