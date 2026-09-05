@@ -10,20 +10,20 @@ from json_log_viewer.data.source import FollowCursor, SourceError
 from json_log_viewer.domain.filters import FilterSpec, parse_field_expr
 from json_log_viewer.domain.level import Priority, parse_priority
 from json_log_viewer.domain.record import LogRecord
-from json_log_viewer.ui.theme import TEXTUAL_CSS, pri_style
-from json_log_viewer.ui.table import clip
+from json_log_viewer.ui.table import clip, histogram, level_label
+from json_log_viewer.ui.theme import TEAL, TEXTUAL_CSS, pri_style
 
 
 class JournalApp(App[None]):
-    """Compact JSON journal: TIME / PRI / UNIT / MESSAGE."""
+    """Compact JSON log table: TIME / LVL / LOGGER / MESSAGE."""
 
     CSS = TEXTUAL_CSS
-    TITLE = "json-log-viewer"
+    TITLE = "jlv"
     BINDINGS = [
         Binding("q", "quit", "quit"),
         Binding("space", "toggle_follow", "follow"),
-        Binding("slash", "focus_search", "needle"),
-        Binding("p", "focus_pri", "pri"),
+        Binding("slash", "focus_search", "search"),
+        Binding("p", "focus_pri", "level"),
         Binding("f", "focus_field", "field"),
         Binding("escape", "clear_prompt", "esc", show=False),
         Binding("g", "go_top", "top", show=False),
@@ -56,7 +56,7 @@ class JournalApp(App[None]):
 
     def on_mount(self) -> None:
         table = self.query_one("#grid", DataTable)
-        table.add_columns("TIME", "PRI", "UNIT", "MESSAGE")
+        table.add_columns("TIME", "LVL", "LOGGER", "MESSAGE")
         table.show_header = True
         table.cursor_type = "row"
         self.query_one("#prompt", Input).display = False
@@ -94,17 +94,17 @@ class JournalApp(App[None]):
         table = self.query_one("#grid", DataTable)
         empty = self.query_one("#empty", Static)
         errbox = self.query_one("#errbox", Static)
-        follow = "follow:on" if self._follow else "follow:off"
+        follow = "follow" if self._follow else "paused"
         mast.update(
-            f"json-log-viewer  {self._path.name}  {follow}  "
+            f"jlv  {self._path.name}  {follow}  "
             + "  ".join(self._spec.status_bits())
         )
         if self._error:
             table.display = False
             empty.display = False
             errbox.display = True
-            errbox.update(self._error + "\n\nq quit")
-            status.update("journal unreadable")
+            errbox.update(f"Cannot read file.\n{self._error}\n\nq quit")
+            status.update("file unreadable")
             return
         errbox.display = False
         visible = self._visible()
@@ -113,16 +113,16 @@ class JournalApp(App[None]):
         if not visible:
             table.display = False
             empty.display = True
-            empty.update("-- No entries --")
-            status.update("0 entries  / needle  p pri  f field  space follow")
+            empty.update("No matching lines.")
+            status.update("0 lines  / search  p level  f field  space follow")
             return
         empty.display = False
         table.display = True
         for record in visible:
             color = pri_style(record.priority)
             table.add_row(
-                f"[#8c8c8c]{clip(record.time_column, 16)}[/]",
-                f"[{color}]{clip(record.priority.column, 11)}[/]",
+                f"[{TEAL}]{clip(record.time_column, 16)}[/]",
+                f"[{color}]{clip(level_label(record), 7)}[/]",
                 clip(record.unit, 16),
                 clip(record.message, 80),
                 key=str(id(record)),
@@ -133,20 +133,22 @@ class JournalApp(App[None]):
             pass
         broken = sum(1 for row in visible if row.parse_error)
         extra = f"  {broken} parse errors" if broken else ""
-        status.update(f"{len(visible)} entries{extra}  q quit  g/G jump")
+        hist = histogram(visible)
+        hist_bit = f"  {hist}" if hist else ""
+        status.update(f"{len(visible)} lines{hist_bit}{extra}  q quit  g/G jump")
 
     def action_toggle_follow(self) -> None:
         self._follow = not self._follow
         self._paint(keep_cursor=True)
 
     def action_focus_search(self) -> None:
-        self._open_prompt("needle", "needle >")
+        self._open_prompt("search", "/")
 
     def action_focus_pri(self) -> None:
-        self._open_prompt("pri", "priority (debug..emerg) >")
+        self._open_prompt("pri", "level (debug..emerg)")
 
     def action_focus_field(self) -> None:
-        self._open_prompt("field", "FIELD=value >")
+        self._open_prompt("field", "name=value")
 
     def action_clear_prompt(self) -> None:
         prompt = self.query_one("#prompt", Input)
@@ -174,7 +176,7 @@ class JournalApp(App[None]):
         mode = self._prompt_mode
         text = event.value.strip()
         self.action_clear_prompt()
-        if mode == "needle":
+        if mode == "search":
             self._spec = FilterSpec(
                 min_priority=self._spec.min_priority,
                 field_name=self._spec.field_name,

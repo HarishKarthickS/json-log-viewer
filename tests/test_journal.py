@@ -50,10 +50,11 @@ class IngestTests(unittest.TestCase):
         path = Path("samples/journal.jsonl")
         rows = read_all(path)
         empty = dump_table(rows, FilterSpec(needle="no-such-token"), path=str(path), follow=False)
-        self.assertIn("-- No entries --", empty)
+        self.assertIn("No matching lines.", empty)
         full = dump_table(rows, FilterSpec(), path=str(path), follow=True)
         self.assertIn("TIME", full)
-        self.assertIn("PRI", full)
+        self.assertIn("LVL", full)
+        self.assertIn("LOGGER", full)
 
 
 if __name__ == "__main__":
