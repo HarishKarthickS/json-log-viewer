@@ -1,3 +1,3 @@
- json-log-viewer  samples\journal.jsonl  follow:off  "ZZXNOMATCH"
-TIME              PRI          UNIT              MESSAGE                                                                 
--- No entries --
+ jlv  samples\journal.jsonl  paused  "ZZXNOMATCH"
+TIME              LVL      LOGGER            MESSAGE                                                                 
+No matching lines.

@@ -1,6 +1,6 @@
 # json-log-viewer
 
-Compact **journalctl** TUI for JSON line logs. Charcoal screen, gray timestamps, white info, yellow warnings, red errors. Not a man page, not a web console.
+Compact TUI for JSON line logs. Navy table, teal timestamps, muted severity colors. Columns: TIME, LVL, LOGGER, MESSAGE.
 
 ## Run
 
@@ -13,7 +13,7 @@ python -m venv .venv
 pip install -e .
 ```
 
-Bundled journal (includes two broken lines so parse errors show up):
+Bundled sample (includes two broken lines so parse errors show up):
 
 ```text
 jlv
@@ -21,7 +21,7 @@ jlv samples\journal.jsonl
 python -m json_log_viewer samples\journal.jsonl
 ```
 
-Filters (same ideas as `journalctl -p` and `FIELD=value`):
+Filters:
 
 ```text
 jlv samples\journal.jsonl -p warning
@@ -42,12 +42,12 @@ jlv --write-sample
 | --- | --- |
 | `q` | quit |
 | `space` | follow on/off |
-| `/` | message needle |
-| `p` | priority ceiling (debug..emerg) |
+| `/` | search |
+| `p` | minimum level (debug..emerg) |
 | `f` | field filter `name=value` |
 | `g` / `G` | first / last row |
 
-Empty match: `-- No entries --`. Missing file: `Failed to open journal: …`.
+Empty match: `No matching lines.` Missing file: `Cannot read file.`
 
 ## Layout
 
