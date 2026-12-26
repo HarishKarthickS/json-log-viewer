@@ -1,6 +1,6 @@
 # json-log-viewer
 
-Compact TUI for JSON line logs. Navy table, teal timestamps, muted severity colors. Columns: TIME, LVL, LOGGER, MESSAGE.
+A Textual terminal interface for JSON line logs, with TIME, LVL, LOGGER, and MESSAGE columns, follow mode, search, and filters.
 
 ## Run
 
